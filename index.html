@@ -132,16 +132,16 @@ const LETTERS=['A','B','C','D','E','F'];
 const $=id=>document.getElementById(id);
 const store={
   get wrong(){try{return JSON.parse(localStorage.getItem('k4wrong')||'[]')}catch(e){return[]}},
-  set wrong(v){localStorage.setItem('k4wrong',JSON.stringify(v))},
-  get seq(){return +localStorage.getItem('k4seq')||0},
-  set seq(v){localStorage.setItem('k4seq',v)},
-  get fs(){return +localStorage.getItem('k4fs')||20},
-  set fs(v){localStorage.setItem('k4fs',v)}
+  set wrong(v){try{localStorage.setItem('k4wrong',JSON.stringify(v))}catch(e){}},
+  get seq(){try{return +localStorage.getItem('k4seq')||0}catch(e){return 0}},
+  set seq(v){try{localStorage.setItem('k4seq',v)}catch(e){}},
+  get fs(){try{return +localStorage.getItem('k4fs')||20}catch(e){return 20}},
+  set fs(v){try{localStorage.setItem('k4fs',v)}catch(e){}}
 };
 function setFont(d){let f=Math.min(28,Math.max(16,store.fs+d));store.fs=f;applyFont()}
 function applyFont(){document.documentElement.style.setProperty('--fs',store.fs+'px');$('fontNow').textContent='当前 '+store.fs+' 号字'}
-function refreshHome(){$('totalN').textContent=QS.length;$('wrongN').textContent=store.wrong.length;
-  $('wrongHint').innerHTML=store.wrong.length?('现有 '+store.wrong.length+' 道错题<br>点这里重做'):'答错的题自动收进来<br>在这里重做'}
+function refreshHome(){$('totalN').textContent=QS.length;$('wrongN').textContent=wrongIndices().length;
+  $('wrongHint').innerHTML=wrongIndices().length?('现有 '+wrongIndices().length+' 道错题<br>点这里重做'):'答错的题自动收进来<br>在这里重做'}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function show(id){['home','quiz','result'].forEach(x=>$(x).style.display=x===id?'block':'none');window.scrollTo(0,0)}
 function start(m){
@@ -154,9 +154,8 @@ function start(m){
     remain=45*60;tick();timer=setInterval(tick,1000);
   }
   else if(m==='wrong'){
-    const w=store.wrong;
-    if(!w.length){alert('错题本还是空的。先去顺序练习或模拟考试，答错的题会自动收进来。');return}
-    list=w.slice();
+    list=wrongIndices();
+    if(!list.length){alert('错题本还是空的。先去顺序练习或模拟考试，答错的题会自动收进来。');return}
   }
   show('quiz');render();
 }
@@ -166,7 +165,10 @@ function tick(){
   if(remain<=0){clearInterval(timer);finishExam('时间到，考试结束。')}
   remain--;
 }
-function imgFallback(el){if(el.src.includes('cdn.jsdelivr.net')){el.src=el.src.replace('https://cdn.jsdelivr.net/gh/nujgnoix/chun-jing-jia-kao@main/public/','https://raw.githubusercontent.com/nujgnoix/chun-jing-jia-kao/main/public/')}else{el.alt='配图加载失败，请看题干文字作答'}}
+function imgFallback(el){const u=el.src;
+  if(u.includes('cdn.jsdelivr.net')&&u.includes('@9c35452')){el.src=u.replace('https://cdn.jsdelivr.net/gh/nujgnoix/chun-jing-jia-kao@9c3545279ffd31650ed7ad2fc5fe17ca914346ec/public/','https://raw.githubusercontent.com/nujgnoix/chun-jing-jia-kao/9c3545279ffd31650ed7ad2fc5fe17ca914346ec/public/')}
+  else if(u.includes('raw.githubusercontent.com')){el.src=u.replace('https://raw.githubusercontent.com/nujgnoix/chun-jing-jia-kao/9c3545279ffd31650ed7ad2fc5fe17ca914346ec/public/','https://cdn.jsdelivr.net/gh/nujgnoix/chun-jing-jia-kao@main/public/')}
+  else{el.alt='配图加载失败，请看题干文字作答'}}
 function cur(){return QS[list[idx]]}
 function render(){
   const q=cur();picked=new Set();answered=false;
@@ -189,8 +191,11 @@ function pick(i){
   else{picked=new Set([i])}
   document.querySelectorAll('.opt').forEach(el=>el.classList.toggle('sel',picked.has(+el.dataset.i)));
 }
-function addWrong(qi){const w=store.wrong;if(!w.includes(qi)){w.push(qi);store.wrong=w}}
-function removeWrong(qi){store.wrong=store.wrong.filter(x=>x!==qi)}
+function wrongIndices(){const ids=store.wrong;const out=[];
+  ids.forEach(x=>{const i=typeof x==='number'?x:QS.findIndex(q=>q.id===x);if(i>=0&&i<QS.length&&!out.includes(i))out.push(i)});
+  return out}
+function addWrong(qi){const w=store.wrong;const id=QS[qi].id;if(!w.includes(id)&&!w.includes(qi)){w.push(id);store.wrong=w}}
+function removeWrong(qi){store.wrong=store.wrong.filter(x=>x!==qi&&x!==QS[qi].id)}
 function mainAction(){answered?next():confirmAnswer()}
 function confirmAnswer(){
   const q=cur();
@@ -258,8 +263,11 @@ function finishExam(note){
 }
 function goHome(){clearInterval(timer);refreshHome();show('home')}
 applyFont();
-fetch('questions.json').then(r=>r.json()).then(d=>{QS=d;refreshHome()})
-  .catch(()=>{document.querySelector('.sub').textContent='题库加载失败，请检查网络后刷新页面。'});
+function loadQS(n){fetch('questions.json?v=20261223').then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(d=>{QS=d;refreshHome()})
+  .catch(()=>{if(n<2)setTimeout(()=>loadQS(n+1),1500);
+    else document.querySelector('.sub').textContent='题库加载失败，请检查网络后刷新页面。'})}
+loadQS(0);
 </script>
 </body>
 </html>
