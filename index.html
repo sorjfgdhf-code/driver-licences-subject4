@@ -154,7 +154,7 @@ body.dark #toast.danger{background:#3D2320;color:#E07A6B}
 #toast .sub{display:block;font-size:15px;font-weight:400;color:var(--grey);margin-top:4px}
 
 #toast{display:flex;align-items:center;gap:14px;text-align:left}
-#toast .mascot{width:62px;height:62px;flex:0 0 62px;animation:mascotBounce .6s ease both}
+#toast .mascot{width:76px;height:76px;flex:0 0 76px;animation:mascotBounce .6s ease both}
 @keyframes mascotBounce{0%{transform:translateY(18px) scale(.8);opacity:0}55%{transform:translateY(-6px) scale(1.05);opacity:1}75%{transform:translateY(2px)}100%{transform:none;opacity:1}}
 
 #lightClose,#infoClose{transition:transform .18s ease,background .18s ease}
@@ -332,7 +332,7 @@ function render(){
 }
 let AC=null, soundOn=true;
 try{soundOn=localStorage.getItem('k4sound')!=='0'}catch(e){}
-function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('k4sound',soundOn?'1':'0')}catch(e){}syncSoundBtn();if(soundOn)beep(880,.07,'sine',.12)}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('k4sound',soundOn?'1':'0')}catch(e){}syncSoundBtn();if(soundOn)beep(880,.07,'sine',.2)}
 function syncSoundBtn(){const b=$('soundBtn');if(b)b.textContent=soundOn?'音效开':'音效关'}
 function beep(f,dur,type,vol,delay){if(!soundOn)return;
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -347,10 +347,10 @@ function haptic(kind){
     const sw=$('hapticSwitch');if(sw){sw.click();if(kind==='bad')setTimeout(()=>sw.click(),90)}
   }catch(e){}
 }
-function sndPick(){beep(660,.06,'sine',.08);haptic('pick')}
-function sndOk(){beep(784,.12,'sine',.16);beep(1047,.18,'sine',.16,.09);haptic('ok')}
-function sndBad(){beep(196,.22,'square',.07);beep(147,.28,'square',.07,.1);haptic('bad')}
-function sndNext(){beep(523,.07,'sine',.09);beep(784,.09,'sine',.09,.06)}
+function sndPick(){beep(660,.06,'sine',.16);haptic('pick')}
+function sndOk(){beep(784,.12,'sine',.28);beep(1047,.18,'sine',.28,.09);haptic('ok')}
+function sndBad(){beep(196,.22,'square',.13);beep(147,.28,'square',.13,.1);haptic('bad')}
+function sndNext(){beep(523,.07,'sine',.17);beep(784,.09,'sine',.17,.06)}
 function pick(i){
   if(answered)return;
   const q=cur();
@@ -405,7 +405,7 @@ function confirmAnswer(){
 }
 let switching=false;
 let toastTimer=null;
-const MASCOT='<svg class="mascot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="58" rx="16" ry="3.5" fill="rgba(0,0,0,.15)"/><path d="M32 6c13 0 22 10 22 24 0 9-4 16-10 20l3 6H17l3-6C14 46 10 39 10 30 10 16 19 6 32 6z" fill="#FFFFFF" stroke="#2E2A24" stroke-width="2.5"/><circle cx="24" cy="29" r="3" fill="#2E2A24"/><circle cx="40" cy="29" r="3" fill="#2E2A24"/><path d="M26 38q6 5 12 0" fill="none" stroke="#2E2A24" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="36" r="3.4" fill="#F3B8A6"/><circle cx="46" cy="36" r="3.4" fill="#F3B8A6"/><path d="M12 34q-6 2-7 8" fill="none" stroke="#2E2A24" stroke-width="3" stroke-linecap="round"/><path d="M52 34q6-3 6-10" fill="none" stroke="#2E2A24" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="3" fill="#D9432F"/></svg>';
+const MASCOT='<svg class="mascot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB2F0"/><stop offset="1" stop-color="#2E5FB8"/></linearGradient></defs><ellipse cx="32" cy="60" rx="15" ry="3" fill="rgba(0,0,0,.15)"/><path d="M14 26q-8-2-11-9 7-1 12 4z" fill="#4A7FD4"/><path d="M50 26q8-2 11-9-7-1-12 4z" fill="#4A7FD4"/><path d="M32 8c12 0 19 8 19 20 0 8-2 14-5 18l-4-4c1-6 1-12-1-17-3-5-15-5-18 0-2 5-2 11-1 17l-4 4c-3-4-5-10-5-18 0-12 7-20 19-20z" fill="url(#hairG)"/><path d="M20 44h24l3 13H17z" fill="#2B3A67"/><path d="M25 44h14l2 13H23z" fill="#FFFFFF"/><path d="M28 44h8l-4 5z" fill="#2E5FB8"/><ellipse cx="32" cy="31" rx="11" ry="10" fill="#FFE9DC"/><path d="M21 28q2-9 11-9t11 9q-4-4-7-1-2-3-4-3t-4 3q-3-3-7 1z" fill="url(#hairG)"/><path d="M20 14q12-8 24 0l-2 5q-10-6-20 0z" fill="#FFFFFF" stroke="#C9D6EE" stroke-width="1.5"/><circle cx="24" cy="12" r="3" fill="#FFFFFF"/><circle cx="32" cy="9.5" r="3.2" fill="#FFFFFF"/><circle cx="40" cy="12" r="3" fill="#FFFFFF"/><path d="M32 4q3-4 7-3-1 4-5 5z" fill="#4A7FD4"/><circle cx="27.5" cy="32" r="2.4" fill="#2E5FB8"/><circle cx="36.5" cy="32" r="2.4" fill="#2E5FB8"/><circle cx="28.3" cy="31.2" r=".8" fill="#FFFFFF"/><circle cx="37.3" cy="31.2" r=".8" fill="#FFFFFF"/><path d="M29.5 37q2.5 2 5 0" fill="none" stroke="#B45A4A" stroke-width="1.6" stroke-linecap="round"/><circle cx="23.5" cy="36" r="2" fill="#F3B8A6"/><circle cx="40.5" cy="36" r="2" fill="#F3B8A6"/><path d="M47 18l5-3v7zM47 18l-1 6 6-2z" fill="#7FB2F0"/><path d="M18 48q-6 1-8-4" fill="none" stroke="#2B3A67" stroke-width="3.4" stroke-linecap="round"/><path d="M46 48q6-2 6-9" fill="none" stroke="#2B3A67" stroke-width="3.4" stroke-linecap="round"/></svg>';
 function showToast(html,danger){
   const t=$('toast');t.innerHTML=MASCOT+'<div>'+html+'</div>';t.className='show'+(danger?' danger':'');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2800);
