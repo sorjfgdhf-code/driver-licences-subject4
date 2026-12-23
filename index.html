@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科目四练题 · 安全文明驾驶常识</title>
+<style>
+:root{--paper:#F5EFE3;--ink:#1a1a1a;--tan:#E4D5B8;--grey:#555;--red:#9E2B25;--green:#1e6b34;--fs:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;overflow-x:hidden}
+.wrap{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+header{border-bottom:2px solid var(--ink);padding:10px 0 12px;text-align:center}
+header .kicker{font-size:14px;letter-spacing:4px;color:var(--grey)}
+header h1{font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:38px;line-height:1.25;margin:4px 0}
+header .sub{font-size:16px;color:var(--grey)}
+.stats{display:flex;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:16px 0}
+.stats div{flex:1;text-align:center;padding:10px 2px}
+.stats div+div{border-left:1px solid var(--ink)}
+.stats b{display:block;font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:24px}
+.stats span{font-size:13px;color:var(--grey)}
+.band{background:var(--ink);color:#fff;font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:20px;padding:8px 14px;margin:22px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.band small{font-size:14px;font-family:sans-serif}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font-family:inherit;cursor:pointer}
+.mode{background:#fffdf6;border:2px solid var(--ink);padding:20px 12px;font-size:22px;font-weight:700;text-align:center}
+.mode small{display:block;font-size:15px;font-weight:400;color:var(--grey);margin-top:6px;line-height:1.5}
+.mode:active{background:var(--tan)}
+.fontbar{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:17px}
+.fontbar button{width:52px;height:48px;font-size:22px;border:2px solid var(--ink);background:#fffdf6;font-weight:700}
+.note{font-size:16px;line-height:1.8;margin:14px 0}
+#quiz{display:none}
+.qmeta{display:flex;justify-content:space-between;font-size:16px;color:var(--grey);margin:16px 0 8px;flex-wrap:wrap;gap:6px}
+.progress{height:10px;border:1px solid var(--ink);background:#fffdf6}
+.progress i{display:block;height:100%;background:var(--ink);width:0}
+.qtype{display:inline-block;background:var(--tan);border:1px solid var(--ink);padding:2px 12px;font-size:15px;margin:16px 0 8px}
+.qtext{font-size:calc(var(--fs) + 3px);line-height:1.65;font-weight:700;word-break:break-word}
+.qimg{max-width:100%;max-height:340px;display:block;margin:14px auto;border:1px solid var(--ink)}
+.opts{margin:18px 0;display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fffdf6;border:2px solid var(--ink);padding:16px;font-size:var(--fs);line-height:1.55;width:100%}
+.opt .letter{font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-weight:700;border:1.5px solid var(--ink);width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.opt.sel{background:var(--tan)}
+.opt.right{border-color:var(--green);background:#e7f2e4}
+.opt.wrong{border-color:var(--red);background:#f7e3e0}
+.opt:disabled{color:var(--ink);opacity:1}
+.feedback{display:none;border:2px solid var(--ink);padding:16px;font-size:var(--fs);line-height:1.7;margin:16px 0;background:#fffdf6}
+.feedback.ok{border-color:var(--green)}
+.feedback.bad{border-color:var(--red)}
+.feedback .verdict{font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:calc(var(--fs) + 4px);font-weight:700}
+.feedback.ok .verdict{color:var(--green)}
+.feedback.bad .verdict{color:var(--red)}
+.actions{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+.big{flex:1;min-width:150px;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:18px;font-size:22px;font-weight:700}
+.ghost{flex:1;min-width:130px;background:#fffdf6;color:var(--ink);border:2px solid var(--ink);padding:18px;font-size:20px;font-weight:700}
+#result{display:none}
+.score{font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:76px;text-align:center;line-height:1.2}
+.passfail{text-align:center;font-size:26px;font-weight:700;margin-bottom:8px}
+.review-item{border-top:1px solid var(--ink);padding:16px 0;font-size:18px;line-height:1.7}
+.review-item img{max-width:100%;max-height:260px;display:block;margin:10px auto}
+.review-item .ra{color:var(--red);font-weight:700}
+footer{border-top:2px solid var(--ink);margin-top:34px;padding-top:14px;font-size:14.5px;line-height:1.85;color:#333}
+@media(max-width:560px){header h1{font-size:31px}.mode{font-size:20px;padding:16px 8px}.stats b{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">安全文明驾驶常识考试</div>
+<h1>科目四练题</h1>
+<div class="sub">大字版 · 无广告 · 答错有解析 · 错题自动进错题本</div>
+</header>
+
+<div id="home">
+<div class="stats">
+<div><b id="totalN">—</b><span>练习题</span></div>
+<div><b>50题</b><span>模拟考试</span></div>
+<div><b>90分</b><span>及格线</span></div>
+<div><b id="wrongN">0</b><span>错题本</span></div>
+</div>
+<div class="band">选择练习方式<small>点大按钮开始</small></div>
+<div class="modes">
+<button class="mode" onclick="start('seq')">顺序练习<small>按题库顺序一题一题做<br>进度会自动记住</small></button>
+<button class="mode" onclick="start('rand')">随机练习<small>题目打乱顺序<br>适合查漏补缺</small></button>
+<button class="mode" onclick="start('exam')">模拟考试<small>50题 · 45分钟 · 每题2分<br>错满6题立即结束</small></button>
+<button class="mode" onclick="start('wrong')">错题本<small id="wrongHint">答错的题自动收进来<br>在这里重做</small></button>
+</div>
+<div class="fontbar">字号大小：
+<button onclick="setFont(-2)" aria-label="减小字号">A−</button>
+<button onclick="setFont(2)" aria-label="增大字号">A+</button>
+<span id="fontNow"></span>
+</div>
+<p class="note"><b>考试规则先说清：</b>科目四共50题，每题2分，90分及格，也就是<b>最多只能错5题</b>，错到第6题就不及格。多选题少选、多选、错选都不得分，做多选时要把对的选项全选上。</p>
+<p class="note"><b>怎么练最省劲：</b>先顺序练习过一遍，错题会自动进错题本；再重做错题本；最后做模拟考试，能稳定拿到95分以上再去考试。</p>
+</div>
+
+<div id="quiz">
+<div class="qmeta"><span id="qPos"></span><span id="qScore"></span><span id="qTimer"></span></div>
+<div class="progress"><i id="qBar"></i></div>
+<div class="qtype" id="qType"></div>
+<div class="qtext" id="qText"></div>
+<img class="qimg" id="qImg" alt="题目配图" style="display:none" onerror="imgFallback(this)">
+<div class="opts" id="qOpts"></div>
+<div class="feedback" id="qFeed"></div>
+<div class="actions">
+<button class="big" id="btnMain" onclick="mainAction()">确认答案</button>
+<button class="ghost" onclick="goHome()">回首页</button>
+</div>
+</div>
+
+<div id="result">
+<div class="band">模拟考试结果<small id="resMeta"></small></div>
+<div class="score" id="resScore"></div>
+<div class="passfail" id="resPass"></div>
+<p class="note" id="resNote" style="text-align:center"></p>
+<div class="actions">
+<button class="big" onclick="start('exam')">再考一次</button>
+<button class="ghost" onclick="start('wrong')">重做错题</button>
+<button class="ghost" onclick="goHome()">回首页</button>
+</div>
+<div class="band">错题逐题解析<small>看懂了再考</small></div>
+<div id="resReview"></div>
+</div>
+
+<footer>
+<b>题库与时效说明（请先看）：</b>科目四官方题库不向公众公开，本站不是官方题库。题目来自公开开源项目 nujgnoix/chun-jing-jia-kao 收录的题库（源头为 doupoa/DrivingTestSubjectOne），是2022年前后法规的快照，共1833题。本站已按现行法规（《道路交通安全法》2021年修正、《道路交通安全法实施条例》、《道路交通安全违法行为记分管理办法》公安部令第163号2022年4月1日起施行、《机动车驾驶证申领和使用规定》公安部令第172号2025年1月1日起施行）做过筛查：剔除武汉、北京等地方性题目23道和完全重复题8道，修正手持电话记分解析4处（旧规记2分，现行记3分），最终收录1802题。法规仍可能微调，考试还含少量地方试题，临考前请再用最新版驾考App（选准车型和考试地区）做几套模拟考试补漏。题目配图引用上游公开仓库，版权归原权利方；本站仅供个人学习练习。
+</footer>
+</div>
+
+<script>
+let QS=[], mode='', list=[], idx=0, picked=new Set(), answered=false;
+let examWrong=0, examRight=0, examLog=[], timer=null, remain=0;
+const LETTERS=['A','B','C','D','E','F'];
+const $=id=>document.getElementById(id);
+const store={
+  get wrong(){try{return JSON.parse(localStorage.getItem('k4wrong')||'[]')}catch(e){return[]}},
+  set wrong(v){localStorage.setItem('k4wrong',JSON.stringify(v))},
+  get seq(){return +localStorage.getItem('k4seq')||0},
+  set seq(v){localStorage.setItem('k4seq',v)},
+  get fs(){return +localStorage.getItem('k4fs')||20},
+  set fs(v){localStorage.setItem('k4fs',v)}
+};
+function setFont(d){let f=Math.min(28,Math.max(16,store.fs+d));store.fs=f;applyFont()}
+function applyFont(){document.documentElement.style.setProperty('--fs',store.fs+'px');$('fontNow').textContent='当前 '+store.fs+' 号字'}
+function refreshHome(){$('totalN').textContent=QS.length;$('wrongN').textContent=store.wrong.length;
+  $('wrongHint').innerHTML=store.wrong.length?('现有 '+store.wrong.length+' 道错题<br>点这里重做'):'答错的题自动收进来<br>在这里重做'}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['home','quiz','result'].forEach(x=>$(x).style.display=x===id?'block':'none');window.scrollTo(0,0)}
+function start(m){
+  mode=m;idx=0;examWrong=0;examRight=0;examLog=[];clearInterval(timer);$('qTimer').textContent='';
+  if(m==='seq'){list=QS.map((_,i)=>i);idx=Math.min(store.seq,QS.length-1)}
+  else if(m==='rand'){list=shuffle(QS.map((_,i)=>i))}
+  else if(m==='exam'){
+    const by=t=>shuffle(QS.map((q,i)=>q.t===t?i:-1).filter(i=>i>=0));
+    list=shuffle([...by('judge').slice(0,20),...by('single').slice(0,20),...by('multiple').slice(0,10)]);
+    remain=45*60;tick();timer=setInterval(tick,1000);
+  }
+  else if(m==='wrong'){
+    const w=store.wrong;
+    if(!w.length){alert('错题本还是空的。先去顺序练习或模拟考试，答错的题会自动收进来。');return}
+    list=w.slice();
+  }
+  show('quiz');render();
+}
+function tick(){
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  $('qTimer').textContent='剩余时间 '+m+':'+s;
+  if(remain<=0){clearInterval(timer);finishExam('时间到，考试结束。')}
+  remain--;
+}
+function imgFallback(el){if(el.src.includes('cdn.jsdelivr.net')){el.src=el.src.replace('https://cdn.jsdelivr.net/gh/nujgnoix/chun-jing-jia-kao@main/public/','https://raw.githubusercontent.com/nujgnoix/chun-jing-jia-kao/main/public/')}else{el.alt='配图加载失败，请看题干文字作答'}}
+function cur(){return QS[list[idx]]}
+function render(){
+  const q=cur();picked=new Set();answered=false;
+  const names={judge:'判断题',single:'单选题',multiple:'多选题（对的要全选）'};
+  $('qType').textContent=names[q.t];
+  $('qPos').textContent=(mode==='exam'?'模拟考试 ':'')+'第 '+(idx+1)+' / '+list.length+' 题';
+  $('qScore').textContent=mode==='exam'?('已答对 '+examRight+' 题 · 已错 '+examWrong+' 题（错满6题结束）'):'';
+  $('qBar').style.width=(idx/list.length*100)+'%';
+  $('qText').textContent=q.q;
+  if(q.img){$('qImg').src=q.img;$('qImg').style.display='block'}else{$('qImg').style.display='none'}
+  $('qOpts').innerHTML=q.o.map((o,i)=>
+    '<button class="opt" data-i="'+i+'" onclick="pick('+i+')"><span class="letter">'+LETTERS[i]+'</span><span>'+o+'</span></button>').join('');
+  $('qFeed').style.display='none';$('qFeed').className='feedback';
+  $('btnMain').textContent=q.t==='multiple'?'确认答案（选完再点）':'确认答案';
+}
+function pick(i){
+  if(answered)return;
+  const q=cur();
+  if(q.t==='multiple'){picked.has(i)?picked.delete(i):picked.add(i)}
+  else{picked=new Set([i])}
+  document.querySelectorAll('.opt').forEach(el=>el.classList.toggle('sel',picked.has(+el.dataset.i)));
+}
+function addWrong(qi){const w=store.wrong;if(!w.includes(qi)){w.push(qi);store.wrong=w}}
+function removeWrong(qi){store.wrong=store.wrong.filter(x=>x!==qi)}
+function mainAction(){answered?next():confirmAnswer()}
+function confirmAnswer(){
+  const q=cur();
+  if(!picked.size){alert('先选一个答案，再点确认。');return}
+  answered=true;
+  const pickedLetters=[...picked].map(i=>LETTERS[i]).sort();
+  const rightLetters=q.a.slice().sort();
+  const ok=pickedLetters.join()===rightLetters.join();
+  document.querySelectorAll('.opt').forEach(el=>{
+    const L=LETTERS[+el.dataset.i];el.disabled=true;
+    if(rightLetters.includes(L))el.classList.add('right');
+    else if(picked.has(+el.dataset.i))el.classList.add('wrong');
+  });
+  const rightText=rightLetters.map(L=>L+'. '+q.o[LETTERS.indexOf(L)]).join('；');
+  let why='';
+  if(!ok&&q.t==='multiple'){
+    const missed=rightLetters.filter(L=>!pickedLetters.includes(L));
+    const extra=pickedLetters.filter(L=>!rightLetters.includes(L));
+    why='<br>你'+(missed.length?'漏选了 '+missed.join('、'):'')+(missed.length&&extra.length?'，还':'')+(extra.length?'多选了 '+extra.join('、'):'')+'。多选题少选、多选都不得分。';
+  }
+  const feed=$('qFeed');
+  feed.className='feedback '+(ok?'ok':'bad');feed.style.display='block';
+  feed.innerHTML='<span class="verdict">'+(ok?'答对了':'答错了')+'</span><br>正确答案：<b>'+rightText+'</b>'+why+
+    '<br><b>为什么：</b>'+(q.e||'见正确答案。')+(ok?'':'<br>这道题已自动收进错题本。');
+  if(ok){if(mode==='wrong')removeWrong(list[idx])}
+  else addWrong(list[idx]);
+  if(mode==='seq')store.seq=idx+1;
+  if(mode==='exam'){
+    ok?examRight++:examWrong++;
+    examLog.push({qi:list[idx],picked:pickedLetters,ok});
+    $('qScore').textContent='已答对 '+examRight+' 题 · 已错 '+examWrong+' 题（错满6题结束）';
+    $('btnMain').textContent=examWrong>=6?'查看结果':(idx+1>=list.length?'交卷看分数':'下一题');
+  }else{
+    $('btnMain').textContent=idx+1>=list.length?'做完了，回首页':'下一题';
+  }
+  feed.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function next(){
+  if(mode==='exam'&&(examWrong>=6||idx+1>=list.length)){
+    finishExam(examWrong>=6?'已经错了6题，最高只能得88分，不及格，考试停止。':'50题全部答完。');return;
+  }
+  if(idx+1>=list.length){goHome();return}
+  idx++;render();window.scrollTo(0,0);
+}
+function finishExam(note){
+  clearInterval(timer);
+  const score=examRight*2, answeredN=examRight+examWrong;
+  show('result');
+  $('resMeta').textContent='已答 '+answeredN+' / 50 题';
+  $('resScore').textContent=score+'分';
+  const pass=score>=90;
+  $('resPass').textContent=pass?'及格了':'不及格';
+  $('resPass').style.color=pass?'var(--green)':'var(--red)';
+  $('resNote').textContent=note+(pass?' 正式考试90分及格，这个成绩可以去考了。':' 别灰心，先把下面错题看懂，再去错题本重做。');
+  const wrongs=examLog.filter(x=>!x.ok);
+  $('resReview').innerHTML=wrongs.length?wrongs.map((x,n)=>{
+    const q=QS[x.qi];
+    const rightText=q.a.slice().sort().map(L=>L+'. '+q.o[LETTERS.indexOf(L)]).join('；');
+    const pickedText=x.picked.map(L=>L+'. '+q.o[LETTERS.indexOf(L)]).join('；');
+    return '<div class="review-item"><b>错题'+(n+1)+'：</b>'+q.q+
+      (q.img?'<img src="'+q.img+'" alt="题目配图" onerror="imgFallback(this)">':'')+
+      '<br>你选的：'+pickedText+'<br><span class="ra">正确答案：'+rightText+'</span><br><b>为什么：</b>'+(q.e||'')+'</div>';
+  }).join(''):'<p class="note">一道没错，满分。</p>';
+  refreshHome();
+}
+function goHome(){clearInterval(timer);refreshHome();show('home')}
+applyFont();
+fetch('questions.json').then(r=>r.json()).then(d=>{QS=d;refreshHome()})
+  .catch(()=>{document.querySelector('.sub').textContent='题库加载失败，请检查网络后刷新页面。'});
+</script>
+</body>
+</html>
