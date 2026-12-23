@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB10lEQVR42u3dsQnCQBSAYSNWNpZiZeUIqR3FQVJnEEexzghWYiFWYqG1C5iAIVzuxe9rD0TDz0vzOIvX4zqDb+YeAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOsrCY6g+ry7Lt6LBd9/jA4+XedlQ1jcmB1wqIA3EgDsSBOBAH4kAciANxIA4QB+JAHIiD8RShL8YffN2rn6kuiZkciANxIA7EgTgQB+JAHIgDcYA4EAfiQByIA3EQRIBNsI51r/p8y/zLV7tN61H2S2ImB+JAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAcBJHLJlgmt3ullP9NYiYH4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiQBwEkXQTLPTtXillcpOYyYE4EAfiQByIA3EgDsSBOBAHiANxIA7EgTgQB0EMvwn2h7d7pZTyJjGTA3EgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOgui5Cdax7rVfLT3WUZye77ajfktiJgfiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHASR9N8hMTkQB+JAHCAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxMHvPl0zQZvtKr5AAAAAAElFTkSuQmCC">
 <style>
 :root{--paper:#F5EFE3;--ink:#2E2A24;--tan:#E4D5B8;--grey:#555;--red:#9E2B25;--green:#1e6b34;--fs:16px;--card:var(--card);--okbg:#e7f2e4;--badbg:#f7e3e0}
-body.dark{--paper:#201D19;--ink:#E3DAC8;--tan:#4A4033;--grey:#A79E8D;--red:#E07A6B;--green:#7BC98F;--card:#2A2621;--okbg:#1E3324;--badbg:#3D2320}
+body.dark,html.dark{--paper:#201D19;--ink:#E3DAC8;--tan:#4A4033;--grey:#A79E8D;--red:#E07A6B;--green:#7BC98F;--card:#2A2621;--okbg:#1E3324;--badbg:#3D2320}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;overflow-x:hidden}
 .wrap{max-width:820px;margin:0 auto;padding:14px 16px 40px}
@@ -73,7 +73,7 @@ body.answering .wrap{padding-top:8px;padding-bottom:96px}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes feedIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes glowOk{0%{box-shadow:0 0 0 0 rgba(30,107,52,.45)}100%{box-shadow:0 0 0 16px rgba(30,107,52,0)}}
-#quiz.anim .qtext,#quiz.anim .qtype,#quiz.anim .qimg,#quiz.anim .opts{animation:slideIn .32s ease both}
+#quiz.anim .qtext,#quiz.anim .qtype,#quiz.anim .qimgwrap,#quiz.anim .opts{animation:slideIn .42s ease both}
 #quiz.anim .opts{animation-delay:.05s}
 .opt{transition:background .15s,border-color .15s,transform .1s}
 .opt:active{transform:scale(.985)}
@@ -88,11 +88,11 @@ body.answering .wrap{padding-top:8px;padding-bottom:96px}
 .soundbtn{border:1.5px solid var(--ink);background:var(--card);padding:2px 12px;font-size:14px;font-weight:700}
 
 @keyframes slideOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-34px)}}
-#quiz.leaving .qtext,#quiz.leaving .qtype,#quiz.leaving .qimg,#quiz.leaving .opts,#quiz.leaving .feedback{animation:slideOut .18s ease both}
+#quiz.leaving .qtext,#quiz.leaving .qtype,#quiz.leaving .qimgwrap,#quiz.leaving .opts,#quiz.leaving .feedback{animation:slideOut .26s ease both}
 
 .qimg{cursor:zoom-in}
 #lightbox{display:none;position:fixed;inset:0;background:rgba(20,18,14,.94);z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:14px}
-#lightbox.open{display:flex;animation:feedIn .25s ease both}
+#lightbox.open{display:flex;animation:fadeOnly .16s ease both}
 #lightbox img{max-width:100%;max-height:84vh;object-fit:contain;background:#fff}
 #lightbox .tip{color:#F5EFE3;font-size:16px;margin-top:14px}
 
@@ -103,8 +103,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 .infobtn{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:22px;line-height:1}
 .infobtn:active{transform:scale(.94)}
 #infoModal{display:none;position:fixed;inset:0;background:rgba(20,18,14,.72);z-index:60;align-items:center;justify-content:center;padding:16px}
-#infoModal.open{display:flex;animation:feedIn .25s ease both}
-.infoCard{position:relative;background:var(--paper);border:2px solid var(--ink);max-width:640px;max-height:86vh;overflow:auto;padding:22px 20px}
+#infoModal.open{display:flex;animation:fadeOnly .16s ease both}
+#infoModal.open .infoCard{animation:cardIn .2s ease both}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+@keyframes cardIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.infoCard{will-change:transform,opacity;position:relative;background:var(--paper);border:2px solid var(--ink);max-width:640px;max-height:86vh;overflow:auto;padding:22px 20px}
 .infoTitle{font-family:"得意黑","Smiley Sans","Microsoft YaHei",sans-serif;font-size:20px;margin-bottom:12px;padding-right:48px}
 .infoBody{font-size:15px;line-height:1.85;color:var(--ink)}
 #infoClose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:20px;line-height:1}
@@ -135,15 +138,63 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 
 .logo{display:flex;justify-content:center;margin-bottom:2px}
 .logo svg{width:64px;height:56px;image-rendering:pixelated;animation:riseIn .5s ease both}
+
+.qimgwrap{position:relative;cursor:zoom-in;margin:14px auto;max-width:560px}
+.qimgwrap .qimg{margin:0}
+.zoomhint{position:absolute;right:8px;bottom:8px;background:rgba(20,18,14,.78);color:#F5EFE3;font-size:13px;padding:4px 10px;border-radius:999px;pointer-events:none}
+
+#toast{position:fixed;left:50%;top:16%;width:min(88vw,430px);box-sizing:border-box;transform:translate(-50%,-16px);z-index:70;max-width:88vw;text-align:center;
+background:#FFFDF6;border:2.5px solid var(--ink);padding:18px 20px;color:#2E2A24;font-size:20px;font-weight:700;line-height:1.55;
+opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.danger{border-color:#9E2B25;color:#9E2B25;background:#FFF3F0}
+body.dark #toast{background:#2A2621;color:#E3DAC8}
+body.dark #toast.danger{background:#3D2320;color:#E07A6B}
+#toast .sub{display:block;font-size:15px;font-weight:400;color:var(--grey);margin-top:4px}
+
+#toast{display:flex;align-items:center;gap:14px;text-align:left}
+#toast .mascot{width:62px;height:62px;flex:0 0 62px;animation:mascotBounce .6s ease both}
+@keyframes mascotBounce{0%{transform:translateY(18px) scale(.8);opacity:0}55%{transform:translateY(-6px) scale(1.05);opacity:1}75%{transform:translateY(2px)}100%{transform:none;opacity:1}}
+
+#lightClose,#infoClose{transition:transform .18s ease,background .18s ease}
+#lightClose:hover,#infoClose:hover{transform:scale(1.18) rotate(90deg)}
+#lightClose:active,#infoClose:active{transform:scale(.92) rotate(90deg)}
+.infobtn{transition:transform .18s ease}
+.infobtn:hover{transform:scale(1.15)}
+
+button{color:var(--ink);font-family:inherit}
+.mode,.opt,.ghost,.fontbar button,.soundbtn{color:var(--ink)}
+.big{color:var(--paper)}
+
+html,body{background:var(--paper);min-height:100%}
+body{transition:background .25s ease,color .25s ease}
+
+/* 全站可点击元素悬停反馈 */
+@media (hover:hover){
+  button,.qimgwrap{transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+  button:hover{transform:scale(1.05)}
+  .mode:hover{transform:scale(1.045) translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.20)}
+  .mode:hover .mic{transform:scale(1.14)}
+  .opt:hover{transform:scale(1.015);box-shadow:0 4px 14px rgba(0,0,0,.14)}
+  .big:hover,.ghost:hover{transform:scale(1.03)}
+  .qimgwrap:hover{transform:scale(1.02)}
+  .fontbar button:hover,.soundbtn:hover{transform:scale(1.1)}
+}
+button:active{transform:scale(.96)}
+.mode:active{transform:scale(.98)}
+
+header{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left}
+.htitles .kicker,.htitles h1,.htitles .sub{text-align:left}
+.logo{margin:0;flex:0 0 auto}
+.logo svg{width:72px;height:63px}
+@media(max-width:560px){header{gap:12px}.logo svg{width:56px;height:49px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <div class="logo"><svg viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="6" y="0" width="1" height="1" fill="#7A2418"/><rect x="7" y="0" width="2" height="1" fill="#D9432F"/><rect x="9" y="0" width="1" height="1" fill="#7A2418"/><rect x="6" y="1" width="1" height="1" fill="#7A2418"/><rect x="7" y="1" width="2" height="1" fill="#D9432F"/><rect x="9" y="1" width="1" height="1" fill="#7A2418"/><rect x="5" y="2" width="1" height="1" fill="#7A2418"/><rect x="6" y="2" width="4" height="1" fill="#D9432F"/><rect x="10" y="2" width="1" height="1" fill="#7A2418"/><rect x="5" y="3" width="1" height="1" fill="#7A2418"/><rect x="6" y="3" width="4" height="1" fill="#D9432F"/><rect x="10" y="3" width="1" height="1" fill="#7A2418"/><rect x="4" y="4" width="1" height="1" fill="#7A2418"/><rect x="5" y="4" width="6" height="1" fill="#FFFFFF"/><rect x="11" y="4" width="1" height="1" fill="#7A2418"/><rect x="4" y="5" width="1" height="1" fill="#7A2418"/><rect x="5" y="5" width="6" height="1" fill="#FFFFFF"/><rect x="11" y="5" width="1" height="1" fill="#7A2418"/><rect x="3" y="6" width="1" height="1" fill="#7A2418"/><rect x="4" y="6" width="8" height="1" fill="#D9432F"/><rect x="12" y="6" width="1" height="1" fill="#7A2418"/><rect x="3" y="7" width="1" height="1" fill="#7A2418"/><rect x="4" y="7" width="8" height="1" fill="#D9432F"/><rect x="12" y="7" width="1" height="1" fill="#7A2418"/><rect x="2" y="8" width="1" height="1" fill="#7A2418"/><rect x="3" y="8" width="10" height="1" fill="#FFFFFF"/><rect x="13" y="8" width="1" height="1" fill="#7A2418"/><rect x="2" y="9" width="1" height="1" fill="#7A2418"/><rect x="3" y="9" width="10" height="1" fill="#FFFFFF"/><rect x="13" y="9" width="1" height="1" fill="#7A2418"/><rect x="1" y="10" width="1" height="1" fill="#7A2418"/><rect x="2" y="10" width="12" height="1" fill="#D9432F"/><rect x="14" y="10" width="1" height="1" fill="#7A2418"/><rect x="1" y="11" width="1" height="1" fill="#7A2418"/><rect x="2" y="11" width="12" height="1" fill="#D9432F"/><rect x="14" y="11" width="1" height="1" fill="#7A2418"/><rect x="0" y="12" width="1" height="1" fill="#7A2418"/><rect x="1" y="12" width="14" height="1" fill="#B93322"/><rect x="15" y="12" width="1" height="1" fill="#7A2418"/><rect x="0" y="13" width="1" height="1" fill="#7A2418"/><rect x="1" y="13" width="14" height="1" fill="#B93322"/><rect x="15" y="13" width="1" height="1" fill="#7A2418"/></svg></div>
-<div class="kicker">安全文明驾驶常识考试</div>
-<h1>科目四练题</h1>
-<div class="sub">大字版 · 无广告 · 答错有解析 · 错题自动进错题本</div>
+<div class="htitles"><div class="kicker">安全文明驾驶常识考试</div><h1>科目四练题</h1></div>
 </header>
 
 <div id="home">
@@ -166,6 +217,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 <span id="fontNow"></span>
 <button id="themeBtn" onclick="cycleTheme()" style="width:auto;padding:0 14px;font-size:15px;white-space:nowrap">浅色模式</button>
 </div>
+<div class="sub" style="margin:4px 0 10px">大字版 · 无广告 · 答错有解析 · 错题自动进错题本</div>
 <p class="note"><b>考试规则先说清：</b>科目四共50题，每题2分，90分及格，也就是<b>最多只能错5题</b>，错到第6题就不及格。多选题少选、多选、错选都不得分，做多选时要把对的选项全选上。</p>
 <p class="note"><b>怎么练最省劲：</b>先顺序练习过一遍，错题会自动进错题本；再重做错题本；最后做模拟考试，能稳定拿到95分以上再去考试。</p>
 </div>
@@ -175,7 +227,10 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 <div class="progress"><i id="qBar"></i></div>
 <div class="qtype" id="qType"></div>
 <div class="qtext" id="qText"></div>
-<img class="qimg" id="qImg" alt="题目配图（点图放大）" title="点图放大" style="display:none" onerror="imgFallback(this)" onclick="zoomImg(this.src)">
+<div class="qimgwrap" id="qImgWrap" style="display:none" onclick="zoomImg(document.getElementById('qImg').src)">
+<img class="qimg" id="qImg" alt="题目配图（点图放大）" title="点图放大" onerror="imgFallback(this)">
+<span class="zoomhint">🔍 点图放大</span>
+</div>
 <div class="opts" id="qOpts"></div>
 <div class="feedback" id="qFeed"></div>
 <div class="actions">
@@ -204,7 +259,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 </footer>
 <div id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
 <div class="infoCard">
-<button id="infoClose" aria-label="关闭说明" onclick="document.getElementById('infoModal').classList.remove('open')">✕</button>
+<button id="infoClose" aria-label="关闭说明" onclick="sndPick();document.getElementById('infoModal').classList.remove('open')">✕</button>
 <div class="infoTitle">题库与时效说明</div>
 <div class="infoBody"><b>题库与时效说明（请先看）：</b>科目四官方题库不向公众公开，本站不是官方题库。题目来自公开开源项目 nujgnoix/chun-jing-jia-kao 收录的题库（源头为 doupoa/DrivingTestSubjectOne），是2022年前后法规的快照，共1833题。本站已按现行法规（《道路交通安全法》2021年修正、《道路交通安全法实施条例》、《道路交通安全违法行为记分管理办法》公安部令第163号2022年4月1日起施行、《机动车驾驶证申领和使用规定》公安部令第172号2025年1月1日起施行）做过筛查：剔除武汉、北京等地方性题目23道和完全重复题8道，修正手持电话记分解析4处（旧规记2分，现行记3分），最终收录1802题。法规仍可能微调，考试还含少量地方试题，临考前请再用最新版驾考App（选准车型和考试地区）做几套模拟考试补漏。题目配图引用上游公开仓库，版权归原权利方；本站仅供个人学习练习。</div>
 </div>
@@ -213,7 +268,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px}
 
 <script>
 let QS=[], mode='', list=[], idx=0, picked=new Set(), answered=false;
-let examWrong=0, examRight=0, examLog=[], timer=null, remain=0;
+let examWrong=0, examRight=0, examLog=[], timer=null, remain=0, halfShown=false, dangerShown=false;
 const LETTERS=['A','B','C','D','E','F'];
 const $=id=>document.getElementById(id);
 const store={
@@ -231,7 +286,7 @@ function refreshHome(){$('totalN').textContent=QS.length;$('wrongN').textContent
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function show(id){['home','quiz','result'].forEach(x=>$(x).style.display=x===id?'block':'none');document.body.classList.toggle('answering',id==='quiz');window.scrollTo(0,0)}
 function start(m){
-  mode=m;idx=0;examWrong=0;examRight=0;examLog=[];clearInterval(timer);$('qTimer').textContent='';
+  mode=m;idx=0;examWrong=0;examRight=0;examLog=[];halfShown=false;dangerShown=false;clearInterval(timer);$('qTimer').textContent='';
   if(m==='seq'){list=QS.map((_,i)=>i);idx=Math.min(store.seq,QS.length-1)}
   else if(m==='rand'){list=shuffle(QS.map((_,i)=>i))}
   else if(m==='exam'){
@@ -266,11 +321,13 @@ function render(){
   $('qScore').textContent=mode==='exam'?('已答对 '+examRight+' 题 · 已错 '+examWrong+' 题（错满6题结束）'):'';
   $('qBar').style.width=(idx/list.length*100)+'%';
   $('qText').textContent=q.q;
-  if(q.img){$('qImg').src=q.img;$('qImg').style.display='block'}else{$('qImg').style.display='none'}
+  if(q.img){$('qImg').src=q.img;$('qImgWrap').style.display='block'}else{$('qImgWrap').style.display='none'}
   $('qOpts').innerHTML=q.o.map((o,i)=>
     '<button class="opt" data-i="'+i+'" onclick="pick('+i+')"><span class="letter">'+LETTERS[i]+'</span><span>'+o+'</span></button>').join('');
   $('qFeed').style.display='none';$('qFeed').className='feedback';
   $('btnMain').textContent=q.t==='multiple'?'确认答案（选完再点）':'确认答案';
+  if(mode==='exam'&&idx===25&&!halfShown){halfShown=true;
+    setTimeout(()=>{showToast('💪 已经做到一半了，继续加油！<span class="sub">25题完成，稳住节奏，后半程一样稳。</span>',false);sndOk()},350)}
 }
 let AC=null, soundOn=true;
 try{soundOn=localStorage.getItem('k4sound')!=='0'}catch(e){}
@@ -338,12 +395,20 @@ function confirmAnswer(){
     examLog.push({qi:list[idx],picked:pickedLetters,ok});
     $('qScore').textContent='已答对 '+examRight+' 题 · 已错 '+examWrong+' 题（错满6题结束）';
     $('btnMain').textContent=examWrong>=6?'查看结果':(idx+1>=list.length?'交卷看分数':'下一题');
+    if(examWrong===5&&!dangerShown){dangerShown=true;
+      setTimeout(()=>{showToast('⚠️ 快不及格了，小心点！<span class="sub">已经错了5题，再错1题就不及格，后面每题看清再选。</span>',true);haptic('bad')},450)}
   }else{
     $('btnMain').textContent=idx+1>=list.length?'做完了，回首页':'下一题';
   }
   $('btnMain').classList.remove('ready');void $('btnMain').offsetWidth;$('btnMain').classList.add('ready');
 }
 let switching=false;
+let toastTimer=null;
+const MASCOT='<svg class="mascot" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="58" rx="16" ry="3.5" fill="rgba(0,0,0,.15)"/><path d="M32 6c13 0 22 10 22 24 0 9-4 16-10 20l3 6H17l3-6C14 46 10 39 10 30 10 16 19 6 32 6z" fill="#FFFFFF" stroke="#2E2A24" stroke-width="2.5"/><circle cx="24" cy="29" r="3" fill="#2E2A24"/><circle cx="40" cy="29" r="3" fill="#2E2A24"/><path d="M26 38q6 5 12 0" fill="none" stroke="#2E2A24" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="36" r="3.4" fill="#F3B8A6"/><circle cx="46" cy="36" r="3.4" fill="#F3B8A6"/><path d="M12 34q-6 2-7 8" fill="none" stroke="#2E2A24" stroke-width="3" stroke-linecap="round"/><path d="M52 34q6-3 6-10" fill="none" stroke="#2E2A24" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="3" fill="#D9432F"/></svg>';
+function showToast(html,danger){
+  const t=$('toast');t.innerHTML=MASCOT+'<div>'+html+'</div>';t.className='show'+(danger?' danger':'');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},2800);
+}
 function next(){if(switching)return;sndNext();
   if(mode==='exam'&&(examWrong>=6||idx+1>=list.length)){
     finishExam(examWrong>=6?'已经错了6题，最高只能得88分，不及格，考试停止。':'50题全部答完。');return;
@@ -387,7 +452,7 @@ try{themeMode=localStorage.getItem('k4theme')||'light'}catch(e){}
 const mq=window.matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){
   const dark=themeMode==='dark'||(themeMode==='auto'&&mq.matches);
-  document.body.classList.toggle('dark',dark);
+  document.body.classList.toggle('dark',dark);document.documentElement.classList.toggle('dark',dark);
   const b=$('themeBtn');if(b)b.textContent=themeMode==='auto'?'跟随系统':themeMode==='dark'?'深色模式':'浅色模式';
 }
 function cycleTheme(){
@@ -403,7 +468,8 @@ function loadQS(n){fetch('questions.json?v=20261223').then(r=>{if(!r.ok)throw 0;
     else document.querySelector('.sub').textContent='题库加载失败，请检查网络后刷新页面。'})}
 loadQS(0);
 </script>
-<div id="lightbox" onclick="this.classList.remove('open')"><button id="lightClose" aria-label="关闭图片" onclick="event.stopPropagation();document.getElementById('lightbox').classList.remove('open')">✕</button><img id="lightImg" alt="放大配图"><div class="tip">点右上角 ✕ 关闭 · 双指可缩放</div></div>
+<div id="lightbox" onclick="this.classList.remove('open')"><button id="lightClose" aria-label="关闭图片" onclick="event.stopPropagation();sndPick();document.getElementById('lightbox').classList.remove('open')">✕</button><img id="lightImg" alt="放大配图"><div class="tip">点右上角 ✕ 关闭 · 双指可缩放</div></div>
+<div id="toast" role="status"></div>
 <label id="hapticLabel" style="position:fixed;left:-9999px;top:-9999px"><input type="checkbox" switch id="hapticSwitch"></label>
 </body>
 </html>
